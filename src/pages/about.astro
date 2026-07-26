@@ -11,8 +11,8 @@ import { profile, site, skills } from '../data/site';
     <section class="profile-layout">
       <div class="profile-story" data-reveal>
         <p class="lead">我叫{site.legalName}，目前在上海财经大学攻读人工智能与金融统计硕士。</p>
-        <p>我喜欢把复杂问题拆成可验证的假设：从市场微观结构、量化因子与金融文本，到能够协作、质疑和反思的 AI Agent。研究对我而言，不只是得到一个结果，更是说明它为什么成立、何时失效。</p>
-        <p>研究之外，我曾是校 ICPC 队成员，也有两年军旅经历。算法训练了我解决问题的方式，军旅则让我学会在压力与不确定性中把事情推进到底。</p>
+        <p>从社媒消费者研究到资产管理机构的量化与 AI 实践，我逐渐把兴趣聚焦到三个交叉点：市场微观结构中的行为信号、可解释的策略研究，以及能够检索、质疑和复盘的智能体工作流。</p>
+        <p>研究对我而言，不只是得到一个漂亮结果，更要说明假设为什么成立、数据如何支持它、风险边界在哪里。研究之外，我曾是校 ICPC 队成员，也有两年军旅经历；算法训练了我解决问题的方式，军旅则让我学会在压力与不确定性中把事情推进到底。</p>
         <div class="focus-cloud">{profile.focus.map((item) => <span>{item}</span>)}</div>
       </div>
       <aside class="profile-fact-card" data-reveal>
@@ -21,6 +21,8 @@ import { profile, site, skills } from '../data/site';
         <p>{profile.role}</p>
         <div class="fact-rule"></div>
         <small>BASED IN</small><b>{site.location}</b>
+        <div class="fact-rule"></div>
+        <small>FOCUS ON</small><b>Quant × AI</b>
       </aside>
     </section>
 
@@ -28,16 +30,27 @@ import { profile, site, skills } from '../data/site';
       <div class="section-heading" data-reveal><div><span class="eyebrow">EDUCATION</span><h2>学习经历</h2></div></div>
       <div class="timeline-list">
         {profile.education.map((item) => (
-          <article class="timeline-row" data-reveal><time>{item.period}</time><div><h3>{item.school}</h3><p>{item.degree}</p></div></article>
+          <article class="timeline-row" data-reveal>
+            <time>{item.period}</time>
+            <div><h3>{item.school}</h3><p>{item.degree}</p><small>{item.college}</small></div>
+          </article>
         ))}
       </div>
     </section>
 
     <section class="timeline-section">
       <div class="section-heading" data-reveal><div><span class="eyebrow">EXPERIENCE</span><h2>研究与实践</h2></div></div>
-      <div class="timeline-list">
+      <div class="experience-list">
         {profile.experience.map((item) => (
-          <article class="timeline-row" data-reveal><time>{item.year}</time><div><h3>{item.company}</h3><p>{item.role}</p></div></article>
+          <article class="experience-row" data-reveal>
+            <div class="experience-meta"><time>{item.period}</time><span>{item.role}</span></div>
+            <div class="experience-content">
+              <h3>{item.company}</h3>
+              <p>{item.summary}</p>
+              <ul>{item.bullets.map((bullet) => <li>{bullet}</li>)}</ul>
+              <div class="tag-row">{item.tags.map((tag) => <span>{tag}</span>)}</div>
+            </div>
+          </article>
         ))}
       </div>
     </section>
@@ -48,7 +61,9 @@ import { profile, site, skills } from '../data/site';
         <h2>一些坐标</h2>
       </div>
       <ul class="numbered-list">
-        {profile.highlights.map((item, index) => <li data-reveal><span>0{index + 1}</span>{item}</li>)}
+        {profile.highlights.map((item, index) => (
+          <li data-reveal><span>{String(index + 1).padStart(2, '0')}</span><div>{item.title}<time>{item.year}</time></div></li>
+        ))}
       </ul>
     </section>
 

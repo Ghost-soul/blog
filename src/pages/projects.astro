@@ -13,8 +13,9 @@ import { projects, site } from '../data/site';
           <div class="project-panel-top"><span>{project.index}</span><span class="status-pill">{project.status}</span></div>
           <h2>{project.title}</h2>
           <p>{project.description}</p>
+          <ul class="project-detail-list">{project.details.map((detail) => <li>{detail}</li>)}</ul>
           <div class="tag-row">{project.tags.map((tag) => <span>{tag}</span>)}</div>
-          <div class="project-panel-foot"><span>CASE STUDY</span><span>整理中 ↗</span></div>
+          <div class="project-panel-foot"><span>OUTPUT</span><strong>{project.outcome}</strong></div>
         </article>
       ))}
     </section>
