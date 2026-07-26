@@ -5,6 +5,7 @@ export const site = {
   description: '朱仡轩的个人网站，记录量化研究、人工智能、数据科学与持续思考。',
   url: 'https://eulerzyx.cc.cd',
   email: '2391299238zyx@gmail.com',
+  github: 'https://github.com/Ghost-soul',
   location: '上海',
 };
 
@@ -84,3 +85,4 @@ export function formatDate(date: Date) {
     day: '2-digit',
   }).format(date);
 }
+
