@@ -1,13 +1,15 @@
-# Euler ZYX Personal Website
+# Euler ZYX 求职个人主页
 
-个人主页、博客与研究项目展示站。当前版本使用 **Astro 7** 生成纯静态文件，适合直接部署到 Cloudflare Pages；线上不需要维护 Python、数据库、Nginx 或 VPS。
+面向秋招与实习机会的个人主页，重点展示量化研究、人工智能、数据科学方向的经历、项目、技能、教育与荣誉。研究写作作为辅助内容保留。
+
+当前版本使用 **Astro 7** 生成纯静态文件，直接部署到 Cloudflare Pages；线上不需要维护 Python、数据库、Nginx 或 VPS。
 
 ## 页面
 
-- `/`：首页
-- `/about`：关于我、教育和研究经历
-- `/projects`：项目展示
-- `/blog`：Markdown 博客
+- `/`：求职主页、经历、代表项目、能力与荣誉
+- `/about`：完整个人介绍、教育和研究经历
+- `/projects`：完整项目案例
+- `/blog`：研究写作
 - `/notes`：笔记入口
 - `/tools`：在线工具预留页
 - `/photos`：相册预留页
@@ -34,7 +36,23 @@ npm run preview
 
 构建产物位于 `dist/`。
 
-## 写一篇博客
+## 项目结构
+
+```text
+public/                 静态资源与社交分享图
+src/
+  components/           通用 Astro 组件
+  content/blog/         Markdown 研究文章
+  data/site.ts          个人资料、经历、项目与技能
+  layouts/              页面布局
+  pages/                页面路由
+  styles/global.css     全站样式
+legacy-python/          已停用的 Python + SQLite 原型
+```
+
+`.astro/`、`dist/`、`node_modules/` 和日志均为本地生成内容，不纳入源码归档。
+
+## 写一篇研究文章
 
 在 `src/content/blog/` 新建 Markdown 文件，例如：
 
@@ -71,18 +89,13 @@ draft: false
 
 ## GitHub
 
-建议仓库名：`eulerzyx-homepage`
+当前仓库：[Ghost-soul/blog](https://github.com/Ghost-soul/blog)
 
 ```powershell
-git init
 git add .
-git commit -m "Build Astro personal website"
-git branch -M main
-git remote add origin https://github.com/eulerzyx/eulerzyx-homepage.git
-git push -u origin main
+git commit -m "Update recruitment homepage"
+git push origin main
 ```
-
-如果远端仓库地址不同，请替换 `git remote add origin` 后的 URL。
 
 ## Cloudflare Pages 部署
 
@@ -117,3 +130,14 @@ Windows + VS Code 本地开发
 ## 旧版本
 
 原 Python + SQLite 原型已完整保存在 `legacy-python/`，不参与 Astro 构建。如确认不再需要，可以在后续提交中删除该目录。
+
+## 源码归档
+
+归档包只需包含 Git 跟踪的源码文件；恢复时解压后运行：
+
+```powershell
+npm clean-install
+npm run build
+```
+
+依赖、构建产物和缓存可由上述命令重新生成，无需放入归档包。

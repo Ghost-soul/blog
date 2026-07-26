@@ -12,6 +12,8 @@ dist/
 .DS_Store
 Thumbs.db
 *.log
+archives/
+*.zip
 
 # local environment
 .env
