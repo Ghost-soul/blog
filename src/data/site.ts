@@ -1,12 +1,14 @@
 export const site = {
   name: 'Euler ZYX',
   legalName: '朱仡轩',
-  title: 'Euler ZYX — 模型、市场与思考',
-  description: '朱仡轩的个人网站，记录量化研究、人工智能、数据科学与持续思考。',
+  title: '朱仡轩 — 量化研究与 AI 个人主页',
+  description: '朱仡轩的求职个人主页，展示量化研究、人工智能、数据科学方向的经历、项目与研究成果。',
   url: 'https://eulerzyx.cc.cd',
   email: '2391299238zyx@gmail.com',
   github: 'https://github.com/Ghost-soul',
   location: '上海',
+  availability: '开放秋招、实习与研究合作机会',
+  jobTargets: ['量化研究', 'AI 研究', '数据科学'],
 };
 
 export const profile = {

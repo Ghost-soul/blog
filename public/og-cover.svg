@@ -3,8 +3,8 @@
   <path d="M0 510C250 360 410 580 650 370S980 150 1200 250" fill="none" stroke="#ca5435" stroke-width="3"/>
   <circle cx="955" cy="218" r="145" fill="none" stroke="#183c2d" stroke-width="2"/>
   <circle cx="955" cy="218" r="95" fill="none" stroke="#183c2d" stroke-opacity=".4"/>
-  <text x="80" y="120" font-family="Arial,sans-serif" font-size="24" letter-spacing="8" fill="#183c2d">QUANT · AI · NOTES</text>
-  <text x="80" y="310" font-family="Georgia,serif" font-size="98" fill="#111712">Euler ZYX</text>
-  <text x="80" y="380" font-family="Arial,sans-serif" font-size="32" fill="#5a615a">在模型与市场之间，寻找有意义的信号。</text>
+  <text x="80" y="120" font-family="Arial,sans-serif" font-size="24" letter-spacing="8" fill="#183c2d">QUANT · AI · DATA SCIENCE</text>
+  <text x="80" y="310" font-family="Georgia,serif" font-size="98" fill="#111712">Zhu Yixuan</text>
+  <text x="80" y="380" font-family="Arial,sans-serif" font-size="32" fill="#5a615a">Personal Homepage · Researcher &amp; Builder</text>
   <text x="925" y="250" font-family="Georgia,serif" font-size="92" fill="#ca5435">∑</text>
 </svg>

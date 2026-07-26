@@ -18,10 +18,10 @@ const {
 const canonical = new URL(Astro.url.pathname, site.url);
 const currentPath = Astro.url.pathname;
 const navItems = [
-  { href: '/about', label: '关于' },
+  { href: '/#experience', label: '经历' },
   { href: '/projects', label: '项目' },
-  { href: '/blog', label: '博客' },
-  { href: '/notes', label: '笔记' },
+  { href: '/about', label: '关于' },
+  { href: '/blog', label: '文章' },
 ];
 const isActive = (href: string) => href === '/' ? currentPath === '/' : currentPath.startsWith(href);
 ---
@@ -54,7 +54,7 @@ const isActive = (href: string) => href === '/' ? currentPath === '/' : currentP
     <header class="site-header" data-header>
       <a class="brand" href="/" aria-label="Euler ZYX 首页">
         <span class="brand-mark">E</span>
-        <span class="brand-type"><strong>Euler ZYX</strong><small>Quant · AI · Notes</small></span>
+        <span class="brand-type"><strong>Euler ZYX</strong><small>Quant · AI · Research</small></span>
       </a>
 
       <button class="menu-button" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="site-nav" data-menu-button>
@@ -76,7 +76,7 @@ const isActive = (href: string) => href === '/' ? currentPath === '/' : currentP
     <footer class="site-footer">
       <div>
         <a class="footer-wordmark" href="/">Euler ZYX</a>
-        <p>在模型与市场之间，寻找有意义的信号。</p>
+        <p>量化研究 · 人工智能 · 数据科学</p>
       </div>
       <div class="footer-links">
         <a href={site.github} target="_blank" rel="noreferrer">GitHub ↗</a>
