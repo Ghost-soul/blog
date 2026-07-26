@@ -1,0 +1,10 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import { site } from '../data/site';
+---
+<BaseLayout title={`相册 — ${site.name}`} description="旅途、城市与日常观察。">
+  <div class="page-shell shell"><PageIntro eyebrow="PHOTOS / MOMENTS" index="06" title="保存那些<br><em>不需要被量化的瞬间。</em>" intro="相册页面已经预留，等第一组照片准备好后即可上线。" />
+    <section class="photo-placeholder" data-reveal><div class="photo-grid-art"><span>LIGHT</span><span>TIME</span><span>PLACE</span></div><p>FIRST COLLECTION<br>COMING SOON</p></section>
+  </div>
+</BaseLayout>

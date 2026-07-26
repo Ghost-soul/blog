@@ -1,0 +1,27 @@
+# dependencies
+node_modules/
+.npm-cache/
+.cache/
+
+# Astro build artifacts
+.astro/
+dist/
+
+# editor / OS
+.vscode/
+.DS_Store
+Thumbs.db
+*.log
+
+# local environment
+.env
+.env.*
+!.env.example
+
+# archived Python prototype runtime data
+legacy-python/data/*.db
+legacy-python/**/__pycache__/
+legacy-python/**/*.py[cod]
+
+# temporary scaffold used during migration
+.astro-scaffold/

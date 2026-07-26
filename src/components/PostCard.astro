@@ -1,0 +1,27 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatDate } from '../data/site';
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+  featured?: boolean;
+}
+const { post, featured = false } = Astro.props;
+---
+
+<article class:list={['post-card', { featured }]} data-reveal>
+  <a class="post-card-link" href={`/blog/${post.id}`} aria-label={`阅读：${post.data.title}`}>
+    <div class="post-card-meta">
+      <span>{post.data.category}</span>
+      <time datetime={post.data.publishedAt.toISOString()}>{formatDate(post.data.publishedAt)}</time>
+    </div>
+    <h3>{post.data.title}</h3>
+    <p>{post.data.description}</p>
+    <div class="post-card-footer">
+      <div class="tag-row">
+        {post.data.tags.slice(0, 3).map((tag) => <span>{tag}</span>)}
+      </div>
+      <span class="read-more">{post.data.readTime} 分钟 <b>↗</b></span>
+    </div>
+  </a>
+</article>

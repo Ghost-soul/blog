@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="朱仡轩的个人博客，记录量化研究、人工智能与数据科学。" />
+    <meta name="theme-color" content="#f2efe8" />
+    <title>Euler ZYX — 模型、市场与思考</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="noise" aria-hidden="true"></div>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Euler ZYX 首页">
+        <span class="brand-mark">E</span>
+        <span class="brand-copy"><b>Euler ZYX</b><small>Quant · AI · Notes</small></span>
+      </a>
+      <button class="menu-toggle" aria-label="打开菜单" aria-expanded="false"><span></span><span></span></button>
+      <nav class="nav" aria-label="主导航">
+        <a href="#writing">文章</a>
+        <a href="#about">关于</a>
+        <a href="#journey">经历</a>
+        <a class="nav-cta" href="#contact">和我聊聊 <span>↗</span></a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero section-shell">
+        <div class="hero-kicker reveal"><span></span> 上海 · 研究与创造</div>
+        <h1 class="hero-title reveal">
+          在模型与市场之间，<br />
+          <em>寻找有意义的信号。</em>
+        </h1>
+        <div class="hero-bottom reveal">
+          <p id="profile-bio">关注量化投资、人工智能与数据科学，用模型理解市场，也用文字记录思考。</p>
+          <a class="round-link" href="#writing" aria-label="阅读文章"><span>开始阅读</span><b>↓</b></a>
+        </div>
+        <div class="hero-orbit" aria-hidden="true">
+          <svg viewBox="0 0 220 220">
+            <circle cx="110" cy="110" r="78"></circle>
+            <path d="M22 121c40-66 122-99 177-45"></path>
+            <circle class="orbit-dot" cx="190" cy="70" r="5"></circle>
+          </svg>
+          <span>∑</span>
+        </div>
+      </section>
+
+      <section class="marquee" aria-label="研究方向">
+        <div class="marquee-track">
+          <span>QUANTITATIVE RESEARCH</span><i>✦</i><span>ARTIFICIAL INTELLIGENCE</span><i>✦</i><span>DATA SCIENCE</span><i>✦</i>
+          <span>QUANTITATIVE RESEARCH</span><i>✦</i><span>ARTIFICIAL INTELLIGENCE</span><i>✦</i><span>DATA SCIENCE</span><i>✦</i>
+        </div>
+      </section>
+
+      <section id="writing" class="writing section-shell">
+        <div class="section-heading reveal">
+          <div><span class="eyebrow">01 / WRITING</span><h2>近期文章</h2></div>
+          <p>关于量化、AI 和那些值得被认真记录的问题。</p>
+        </div>
+        <div id="featured-post" class="featured-card loading-card"></div>
+        <div class="post-toolbar reveal">
+          <div id="filters" class="filters" aria-label="文章分类"></div>
+          <span id="post-count">正在读取…</span>
+        </div>
+        <div id="post-list" class="post-list" aria-live="polite"></div>
+      </section>
+
+      <section id="about" class="about section-shell">
+        <div class="about-index reveal">02</div>
+        <div class="about-main reveal">
+          <span class="eyebrow">ABOUT ME</span>
+          <h2>理性是工具，<br /><em>好奇心才是方向。</em></h2>
+          <p>我叫朱仡轩，目前在上海财经大学攻读人工智能与金融统计硕士。我喜欢把复杂问题拆成可以验证的假设：从市场微观结构，到金融文本，再到能够协作与反思的 AI Agent。</p>
+          <p>研究之外，我曾是校 ICPC 队成员，也有两年军旅经历。算法训练了我解决问题的方式，军旅则让我学会在压力与不确定性中把事情推进到底。</p>
+        </div>
+        <aside class="about-aside reveal">
+          <div class="portrait-card">
+            <div class="portrait-grid"></div>
+            <span class="portrait-letter">ZYX</span>
+            <div class="portrait-caption"><b>朱仡轩</b><span>Researcher & Builder</span></div>
+          </div>
+          <div id="focus-tags" class="skill-cloud"></div>
+        </aside>
+      </section>
+
+      <section id="journey" class="journey section-shell">
+        <div class="section-heading reveal">
+          <div><span class="eyebrow">03 / JOURNEY</span><h2>学习与实践</h2></div>
+          <p>让每段经历都成为下一次研究的上下文。</p>
+        </div>
+        <div class="journey-grid">
+          <div class="journey-column reveal">
+            <h3>教育</h3>
+            <div id="education-list" class="timeline"></div>
+          </div>
+          <div class="journey-column reveal">
+            <h3>研究经历</h3>
+            <div id="experience-list" class="timeline"></div>
+          </div>
+        </div>
+        <div class="honors reveal">
+          <span>一些值得记住的节点</span>
+          <div id="highlight-list"></div>
+        </div>
+      </section>
+
+      <section id="contact" class="contact section-shell">
+        <div class="contact-copy reveal">
+          <span class="eyebrow">04 / CONTACT</span>
+          <h2>有一个值得<br />讨论的问题？</h2>
+          <p>欢迎交流量化研究、AI 应用、数据项目，或者只是交换一个有趣的想法。</p>
+        </div>
+        <form id="contact-form" class="contact-form reveal">
+          <label>怎么称呼你？<input name="name" autocomplete="name" maxlength="50" required placeholder="你的名字" /></label>
+          <label>你的邮箱<input name="email" autocomplete="email" type="email" maxlength="120" required placeholder="name@example.com" /></label>
+          <label>想聊些什么？<textarea name="content" maxlength="1000" required placeholder="写下你的想法…"></textarea></label>
+          <button type="submit"><span>发送留言</span><b>↗</b></button>
+          <p id="form-status" class="form-status" role="status"></p>
+        </form>
+      </section>
+    </main>
+
+    <footer>
+      <a class="brand footer-brand" href="#top"><span class="brand-mark">E</span><span class="brand-copy"><b>Euler ZYX</b><small>模型 · 市场 · 思考</small></span></a>
+      <p>© <span id="year"></span> 朱仡轩. Built with curiosity.</p>
+      <a href="#top">回到顶部 ↑</a>
+    </footer>
+
+    <dialog id="article-dialog" class="article-dialog">
+      <button class="dialog-close" aria-label="关闭文章">×</button>
+      <article id="article-content"></article>
+    </dialog>
+    <script src="/app.js" defer></script>
+  </body>
+</html>
+

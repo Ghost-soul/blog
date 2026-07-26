@@ -1,0 +1,51 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatDate, site } from '../../data/site';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  return posts.map((post) => ({ params: { id: post.id }, props: { post } }));
+}
+
+interface Props { post: CollectionEntry<'blog'> }
+const { post } = Astro.props;
+const { Content, headings } = await render(post);
+const relatedPosts = (await getCollection('blog', ({ data }) => !data.draft))
+  .filter((item) => item.id !== post.id)
+  .sort((a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf())
+  .slice(0, 2);
+---
+
+<BaseLayout title={`${post.data.title} — ${site.name}`} description={post.data.description} article>
+  <article class="article shell">
+    <header class="article-header" data-reveal>
+      <a class="back-link" href="/blog">← 返回博客</a>
+      <div class="article-meta">
+        <span>{post.data.category}</span>
+        <time datetime={post.data.publishedAt.toISOString()}>{formatDate(post.data.publishedAt)}</time>
+        <span>{post.data.readTime} 分钟阅读</span>
+      </div>
+      <h1>{post.data.title}</h1>
+      <p>{post.data.description}</p>
+      <div class="tag-row">{post.data.tags.map((tag) => <span>{tag}</span>)}</div>
+    </header>
+
+    <div class="article-layout">
+      <aside class="article-aside" data-reveal>
+        <span class="eyebrow">CONTENTS</span>
+        {headings.length > 0 ? (
+          <nav aria-label="文章目录">{headings.filter((heading) => heading.depth <= 3).map((heading) => <a href={`#${heading.slug}`}>{heading.text}</a>)}</nav>
+        ) : <p>短文 · 无目录</p>}
+      </aside>
+      <div class="prose"><Content /></div>
+    </div>
+
+    {relatedPosts.length > 0 && (
+      <footer class="article-next" data-reveal>
+        <span class="eyebrow">KEEP READING</span>
+        {relatedPosts.map((item) => <a href={`/blog/${item.id}`}><span>{item.data.category}</span><strong>{item.data.title}</strong><b>↗</b></a>)}
+      </footer>
+    )}
+  </article>
+</BaseLayout>

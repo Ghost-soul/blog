@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import { projects, site } from '../data/site';
+---
+
+<BaseLayout title={`项目 — ${site.name}`} description="量化研究、人工智能与数据科学项目。">
+  <div class="page-shell shell">
+    <PageIntro eyebrow="PROJECTS / LAB" index="02" title="把想法变成<br><em>可以运行的实验。</em>" intro="这里收录研究项目、工程原型与仍在持续推进的长期问题。" />
+    <section class="project-gallery">
+      {projects.map((project) => (
+        <article id={project.slug} class="project-panel" data-reveal>
+          <div class="project-panel-top"><span>{project.index}</span><span class="status-pill">{project.status}</span></div>
+          <h2>{project.title}</h2>
+          <p>{project.description}</p>
+          <div class="tag-row">{project.tags.map((tag) => <span>{tag}</span>)}</div>
+          <div class="project-panel-foot"><span>CASE STUDY</span><span>整理中 ↗</span></div>
+        </article>
+      ))}
+    </section>
+    <section class="content-note" data-reveal>
+      <span class="eyebrow">OPEN PROCESS</span>
+      <h2>项目页面会持续更新。</h2>
+      <p>后续将补充项目背景、问题定义、技术路线、结果与复盘，而不是只陈列一张截图。</p>
+    </section>
+  </div>
+</BaseLayout>

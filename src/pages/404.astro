@@ -1,0 +1,7 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
+---
+<BaseLayout title={`页面未找到 — ${site.name}`} description="你访问的页面不存在。">
+  <section class="not-found shell"><span>404</span><h1>信号暂时丢失。</h1><p>这个页面不存在，或者已经被移动到别处。</p><a class="button button-primary" href="/">返回首页 <b>→</b></a></section>
+</BaseLayout>

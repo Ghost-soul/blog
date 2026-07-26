@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import { site } from '../data/site';
+const tools = [
+  { name: '收益率计算器', detail: '年化、复利与回撤指标', status: '规划中' },
+  { name: '文本清洗工具', detail: '研究语料预处理与格式转换', status: '规划中' },
+  { name: 'Prompt Lab', detail: '提示词版本与结果对比', status: '规划中' },
+];
+---
+<BaseLayout title={`在线工具 — ${site.name}`} description="面向研究与开发的小型在线工具。">
+  <div class="page-shell shell"><PageIntro eyebrow="TOOLS / UTILITIES" index="05" title="小工具，<br><em>解决具体问题。</em>" intro="未来这里会放置无需登录、打开即用的研究与开发工具。" />
+    <section class="tool-list">{tools.map((tool, index) => <article data-reveal><span>0{index + 1}</span><div><h2>{tool.name}</h2><p>{tool.detail}</p></div><small>{tool.status}</small></article>)}</section>
+  </div>
+</BaseLayout>
