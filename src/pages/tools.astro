@@ -2,14 +2,60 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageIntro from '../components/PageIntro.astro';
 import { site } from '../data/site';
+
 const tools = [
-  { name: '收益率计算器', detail: '年化、复利与回撤指标', status: '规划中' },
-  { name: '文本清洗工具', detail: '研究语料预处理与格式转换', status: '规划中' },
-  { name: 'Prompt Lab', detail: '提示词版本与结果对比', status: '规划中' },
+  {
+    name: '收益率计算器',
+    detail: '年化收益、复利路径、最大回撤与简单风险指标一键估算。',
+    status: '规划中',
+    useCase: '快速检查策略结果的基础表现，而不是替代完整回测。',
+  },
+  {
+    name: '文本清洗工具',
+    detail: '研究语料预处理、格式转换、重复段落清理与基础分句。',
+    status: '规划中',
+    useCase: '把研报、纪要和网页正文整理成更适合 NLP / RAG 的输入。',
+  },
+  {
+    name: 'Prompt Lab',
+    detail: '提示词版本对比、输入样例管理和输出差异记录。',
+    status: '规划中',
+    useCase: '让研究 Agent 的提示词迭代可追踪，而不是散落在聊天记录里。',
+  },
+  {
+    name: '因子检查清单',
+    detail: '把时间对齐、可得性和泄露风险做成可勾选的研究启动页。',
+    status: '规划中',
+    useCase: '在写特征代码前，先过一遍最容易返工的前提条件。',
+  },
 ];
 ---
-<BaseLayout title={`在线工具 — ${site.name}`} description="面向研究与开发的小型在线工具。">
-  <div class="page-shell shell"><PageIntro eyebrow="TOOLS / UTILITIES" index="05" title="小工具，<br><em>解决具体问题。</em>" intro="未来这里会放置无需登录、打开即用的研究与开发工具。" />
-    <section class="tool-list">{tools.map((tool, index) => <article data-reveal><span>0{index + 1}</span><div><h2>{tool.name}</h2><p>{tool.detail}</p></div><small>{tool.status}</small></article>)}</section>
+
+<BaseLayout title={`在线工具 — ${site.name}`} description="面向研究与开发的小型在线工具预留页。">
+  <div class="page-shell shell">
+    <PageIntro
+      eyebrow="TOOLS / UTILITIES"
+      index="05"
+      title="小工具，<br><em>解决具体问题。</em>"
+      intro="未来这里会放置无需登录、打开即用的研究与开发工具。优先做那些能减少重复劳动的小能力。"
+    />
+    <section class="tool-list">
+      {tools.map((tool, index) => (
+        <article data-reveal>
+          <span>0{index + 1}</span>
+          <div>
+            <h2>{tool.name}</h2>
+            <p>{tool.detail}</p>
+            <small class="tool-usecase">{tool.useCase}</small>
+          </div>
+          <small>{tool.status}</small>
+        </article>
+      ))}
+    </section>
+    <section class="content-note" data-reveal>
+      <span class="eyebrow">BUILD NEXT</span>
+      <h2>工具会从研究痛点里长出来。</h2>
+      <p>不会为了“有工具页”而堆功能。先服务我自己的研究流程，再考虑是否值得做成公开小工具。</p>
+    </section>
   </div>
 </BaseLayout>

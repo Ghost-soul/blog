@@ -3,20 +3,43 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageIntro from '../../components/PageIntro.astro';
 import PostCard from '../../components/PostCard.astro';
-import { site } from '../../data/site';
+import { site, writingThemes } from '../../data/site';
 
 const posts = (await getCollection('blog', ({ data }) => !data.draft))
   .sort((a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf());
 const categories = [...new Set(posts.map((post) => post.data.category))];
+const totalMinutes = posts.reduce((sum, post) => sum + post.data.readTime, 0);
 ---
 
 <BaseLayout title={`博客 — ${site.name}`} description="关于量化研究、人工智能、数据科学与真实世界判断的文章。">
   <div class="page-shell shell">
-    <PageIntro eyebrow="BLOG / WRITING" index="03" title="把模糊的想法，<br><em>写成清晰的判断。</em>" intro={`目前共 ${posts.length} 篇文章。写作是研究的延伸，也是检验理解是否真实发生的方式。`} />
+    <PageIntro
+      eyebrow="BLOG / WRITING"
+      index="03"
+      title="把模糊的想法，<br><em>写成清晰的判断。</em>"
+      intro={`目前共 ${posts.length} 篇文章，合计约 ${totalMinutes} 分钟阅读。写作是研究的延伸，也是检验理解是否真实发生的方式。`}
+    />
+
+    <div class="blog-stats" data-reveal>
+      <div><strong>{posts.length}</strong><span>篇文章</span></div>
+      <div><strong>{categories.length}</strong><span>个栏目</span></div>
+      <div><strong>{totalMinutes}</strong><span>分钟阅读</span></div>
+    </div>
+
+    <div class="writing-theme-row" data-reveal>
+      {writingThemes.map((theme) => (
+        <article>
+          <h3>{theme.title}</h3>
+          <p>{theme.detail}</p>
+        </article>
+      ))}
+    </div>
+
     <div class="filter-bar" data-reveal>
       <span>全部文章</span>
       {categories.map((category) => <span>{category}</span>)}
     </div>
+
     <section class="post-grid blog-grid">
       {posts.map((post) => <PostCard post={post} />)}
     </section>

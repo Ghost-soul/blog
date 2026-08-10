@@ -1,18 +1,23 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageIntro from '../components/PageIntro.astro';
-import { profile, site, skills } from '../data/site';
+import { profile, site, skills, toolkit } from '../data/site';
 ---
 
-<BaseLayout title={`关于我 — ${site.name}`} description={`了解 ${site.legalName} 的研究方向、教育与实践经历。`}>
+<BaseLayout title={`关于我 — ${site.name}`} description={`了解 ${site.legalName} 的研究方向、教育、实践经历与工作方式。`}>
   <div class="page-shell shell">
-    <PageIntro eyebrow="ABOUT / PROFILE" index="01" title="理性是工具，<br><em>好奇心才是方向。</em>" intro="我关心模型如何理解现实，也关心人在不确定性中如何做出更好的判断。" />
+    <PageIntro
+      eyebrow="ABOUT / PROFILE"
+      index="01"
+      title="理性是工具，<br><em>好奇心才是方向。</em>"
+      intro="我关心模型如何理解现实，也关心人在不确定性中如何做出更好的判断。"
+    />
 
     <section class="profile-layout">
       <div class="profile-story" data-reveal>
-        <p class="lead">我叫{site.legalName}，目前在上海财经大学攻读人工智能与金融统计硕士。</p>
-        <p>从社媒消费者研究到资产管理机构的量化与 AI 实践，我逐渐把兴趣聚焦到三个交叉点：市场微观结构中的行为信号、可解释的策略研究，以及能够检索、质疑和复盘的智能体工作流。</p>
-        <p>研究对我而言，不只是得到一个漂亮结果，更要说明假设为什么成立、数据如何支持它、风险边界在哪里。研究之外，我曾是校 ICPC 队成员，也有两年军旅经历；算法训练了我解决问题的方式，军旅则让我学会在压力与不确定性中把事情推进到底。</p>
+        {profile.story.map((paragraph, index) => (
+          <p class={index === 0 ? 'lead' : undefined}>{paragraph}</p>
+        ))}
         <div class="focus-cloud">{profile.focus.map((item) => <span>{item}</span>)}</div>
       </div>
       <aside class="profile-fact-card" data-reveal>
@@ -23,27 +28,64 @@ import { profile, site, skills } from '../data/site';
         <small>BASED IN</small><b>{site.location}</b>
         <div class="fact-rule"></div>
         <small>FOCUS ON</small><b>Quant × AI</b>
+        <div class="fact-rule"></div>
+        <small>OPEN TO</small><b>秋招 / 实习 / 研究合作</b>
+        <div class="fact-rule"></div>
+        <small>KEYWORDS</small>
+        <div class="fact-keywords">{site.keywords.map((item) => <span>{item}</span>)}</div>
       </aside>
     </section>
 
     <section class="timeline-section">
-      <div class="section-heading" data-reveal><div><span class="eyebrow">EDUCATION</span><h2>学习经历</h2></div></div>
-      <div class="timeline-list">
-        {profile.education.map((item) => (
-          <article class="timeline-row" data-reveal>
-            <time>{item.period}</time>
-            <div><h3>{item.school}</h3><p>{item.degree}</p><small>{item.college}</small></div>
+      <div class="section-heading" data-reveal>
+        <div><span class="eyebrow">RESEARCH INTERESTS</span><h2>我长期关心什么</h2></div>
+        <p>兴趣不是标签列表，而是一组会反复回到的问题。</p>
+      </div>
+      <div class="about-interest-grid">
+        {profile.researchInterests.map((item, index) => (
+          <article data-reveal>
+            <span>{String(index + 1).padStart(2, '0')}</span>
+            <h3>{item.title}</h3>
+            <p>{item.detail}</p>
           </article>
         ))}
       </div>
     </section>
 
     <section class="timeline-section">
-      <div class="section-heading" data-reveal><div><span class="eyebrow">EXPERIENCE</span><h2>研究与实践</h2></div></div>
+      <div class="section-heading" data-reveal>
+        <div><span class="eyebrow">EDUCATION</span><h2>学习经历</h2></div>
+        <p>从商务分析到人工智能与金融统计，训练的是把现实问题转化为可检验假设的能力。</p>
+      </div>
+      <div class="timeline-list">
+        {profile.education.map((item) => (
+          <article class="timeline-row rich-timeline" data-reveal>
+            <time>{item.period}</time>
+            <div>
+              <h3>{item.school}</h3>
+              <p>{item.degree}</p>
+              <small>{item.college} · {item.location}</small>
+              <p class="timeline-summary">{item.summary}</p>
+              <ul>{item.highlights.map((point) => <li>{point}</li>)}</ul>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="timeline-section">
+      <div class="section-heading" data-reveal>
+        <div><span class="eyebrow">EXPERIENCE</span><h2>研究与实践</h2></div>
+        <p>每段经历都尽量保留问题背景、方法路径与可复盘的产出，而不是只罗列职责。</p>
+      </div>
       <div class="experience-list">
         {profile.experience.map((item) => (
           <article class="experience-row" data-reveal>
-            <div class="experience-meta"><time>{item.period}</time><span>{item.role}</span></div>
+            <div class="experience-meta">
+              <time>{item.period}</time>
+              <span>{item.role}</span>
+              <small>{item.location} · {item.type}</small>
+            </div>
             <div class="experience-content">
               <h3>{item.company}</h3>
               <p>{item.summary}</p>
@@ -59,18 +101,89 @@ import { profile, site, skills } from '../data/site';
       <div data-reveal>
         <span class="eyebrow">HIGHLIGHTS</span>
         <h2>一些坐标</h2>
+        <p class="section-aside-copy">学术、竞赛与实践中留下的节点，帮助说明我如何持续把兴趣推进成结果。</p>
       </div>
       <ul class="numbered-list">
         {profile.highlights.map((item, index) => (
-          <li data-reveal><span>{String(index + 1).padStart(2, '0')}</span><div>{item.title}<time>{item.year}</time></div></li>
+          <li data-reveal>
+            <span>{String(index + 1).padStart(2, '0')}</span>
+            <div>
+              <div>
+                <strong>{item.title}</strong>
+                <small class="honor-kind">{item.kind}</small>
+              </div>
+              <time>{item.year}</time>
+            </div>
+          </li>
         ))}
       </ul>
     </section>
 
+    <section class="timeline-section">
+      <div class="section-heading" data-reveal>
+        <div><span class="eyebrow">BEYOND RESEARCH</span><h2>研究之外</h2></div>
+        <p>这些经历不一定直接出现在模型里，但会进入我做研究时的节奏与标准。</p>
+      </div>
+      <div class="extra-grid">
+        {profile.extras.map((item) => (
+          <article data-reveal>
+            <h3>{item.title}</h3>
+            <p>{item.detail}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
     <section class="two-column-section stack-detail">
-      <div data-reveal><span class="eyebrow">TOOLBOX</span><h2>我的工具箱</h2></div>
+      <div data-reveal>
+        <span class="eyebrow">TOOLBOX</span>
+        <h2>我的工具箱</h2>
+        <p class="section-aside-copy">工具服务于问题本身：找到信号、验证假设、控制风险，并把过程沉淀下来。</p>
+      </div>
       <div class="stack-columns">
-        {skills.map((group) => <div data-reveal><h3>{group.group}</h3><p>{group.items.join(' · ')}</p></div>)}
+        {skills.map((group) => (
+          <div data-reveal>
+            <h3>{group.group}</h3>
+            <p class="skill-summary">{group.summary}</p>
+            <p>{group.items.join(' · ')}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="toolkit-grid about-toolkit" data-reveal>
+      {toolkit.map((group) => (
+        <div class="toolkit-card">
+          <h4>{group.group}</h4>
+          <div class="tag-row">{group.items.map((item) => <span>{item}</span>)}</div>
+        </div>
+      ))}
+    </section>
+
+    <section class="method-band" data-reveal>
+      <div>
+        <span class="eyebrow">METHOD</span>
+        <h2>我默认会问的四个问题</h2>
+      </div>
+      <ol>
+        {profile.workingStyle.map((item, index) => (
+          <li>
+            <span>{String(index + 1).padStart(2, '0')}</span>
+            <div><b>{item.title}</b><p>{item.detail}</p></div>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="page-cta" data-reveal>
+      <div>
+        <span class="eyebrow">NEXT STEP</span>
+        <h2>想进一步了解项目细节？</h2>
+        <p>可以从代表项目开始，也可以直接通过邮件交流机会与研究方向。</p>
+      </div>
+      <div class="page-cta-actions">
+        <a class="button button-primary" href="/projects">查看项目 <span>↗</span></a>
+        <a class="button button-outline" href={`mailto:${site.email}`}>联系我 <span>→</span></a>
       </div>
     </section>
   </div>

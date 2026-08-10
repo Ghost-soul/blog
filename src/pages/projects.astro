@@ -4,25 +4,88 @@ import PageIntro from '../components/PageIntro.astro';
 import { projects, site } from '../data/site';
 ---
 
-<BaseLayout title={`项目 — ${site.name}`} description="量化研究、人工智能与数据科学项目。">
+<BaseLayout title={`项目 — ${site.name}`} description="量化研究、人工智能与数据科学项目，包含问题定义、方法路径与产出。">
   <div class="page-shell shell">
-    <PageIntro eyebrow="PROJECTS / LAB" index="02" title="把想法变成<br><em>可以运行的实验。</em>" intro="这里收录研究项目、工程原型与仍在持续推进的长期问题。" />
-    <section class="project-gallery">
+    <PageIntro
+      eyebrow="PROJECTS / LAB"
+      index="02"
+      title="把想法变成<br><em>可以运行的实验。</em>"
+      intro="这里收录研究项目、工程原型与仍在持续推进的长期问题。每个项目尽量保留问题、方法、技术栈与可复用产出。"
+    />
+
+    <div class="project-summary" data-reveal>
+      <div><strong>{projects.length}</strong><span>个代表项目</span></div>
+      <div><strong>03</strong><span>段行业实践相关</span></div>
+      <div><strong>Quant × AI</strong><span>主线方向</span></div>
+    </div>
+
+    <div class="project-toc" data-reveal>
       {projects.map((project) => (
-        <article id={project.slug} class="project-panel" data-reveal>
-          <div class="project-panel-top"><span>{project.index}</span><span class="status-pill">{project.status}</span></div>
+        <a href={`#${project.slug}`}><span>{project.index}</span>{project.title}</a>
+      ))}
+    </div>
+
+    <section class="project-gallery project-gallery-rich">
+      {projects.map((project) => (
+        <article id={project.slug} class="project-panel project-panel-rich" data-reveal>
+          <div class="project-panel-top">
+            <span>{project.index}</span>
+            <span class="status-pill">{project.status} · {project.year}</span>
+          </div>
           <h2>{project.title}</h2>
           <p>{project.description}</p>
-          <ul class="project-detail-list">{project.details.map((detail) => <li>{detail}</li>)}</ul>
+
+          <div class="project-rich-grid">
+            <div>
+              <h3>问题</h3>
+              <p>{project.problem}</p>
+            </div>
+            <div>
+              <h3>方法</h3>
+              <p>{project.approach}</p>
+            </div>
+          </div>
+
+          <ul class="project-detail-list">
+            {project.details.map((detail) => <li>{detail}</li>)}
+          </ul>
+
+          <div class="project-stack">
+            <span>STACK</span>
+            <div class="tag-row">{project.stack.map((item) => <span>{item}</span>)}</div>
+          </div>
+
+          <div class="project-impact-line">
+            <span>IMPACT</span>
+            <p>{project.impact}</p>
+          </div>
+
           <div class="tag-row">{project.tags.map((tag) => <span>{tag}</span>)}</div>
-          <div class="project-panel-foot"><span>OUTPUT</span><strong>{project.outcome}</strong></div>
+          <div class="project-panel-foot">
+            <span>OUTPUT</span>
+            <strong>{project.outcome}</strong>
+          </div>
         </article>
       ))}
     </section>
+
     <section class="content-note" data-reveal>
       <span class="eyebrow">OPEN PROCESS</span>
-      <h2>项目页面会持续更新。</h2>
-      <p>后续将补充项目背景、问题定义、技术路线、结果与复盘，而不是只陈列一张截图。</p>
+      <h2>项目会继续变厚。</h2>
+      <p>后续仍会补充更多背景、失败案例、指标讨论与复盘。公开内容会优先保留可迁移的方法，而不是无法核验的夸张结论。</p>
+    </section>
+
+    <section class="page-cta" data-reveal>
+      <div>
+        <span class="eyebrow">COLLABORATE</span>
+        <h2>对某个方向感兴趣？</h2>
+        <p>欢迎交流研究问题、实习机会，或一起把原型推进成更完整的工作流。</p>
+      </div>
+      <div class="page-cta-actions">
+        <a class="button button-primary" href={`mailto:${site.email}?subject=关于项目交流`}>发送邮件 <span>↗</span></a>
+        <a class="button button-outline" href="/about">了解背景 <span>→</span></a>
+        <a class="button button-outline" href="/blog">阅读写作 <span>→</span></a>
+      </div>
     </section>
   </div>
 </BaseLayout>

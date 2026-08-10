@@ -1,19 +1,47 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageIntro from '../components/PageIntro.astro';
-import { notes, site } from '../data/site';
+import { notes, site, writingThemes } from '../data/site';
 ---
 
-<BaseLayout title={`笔记 — ${site.name}`} description="学习笔记、论文阅读与工程备忘。">
+<BaseLayout title={`笔记 — ${site.name}`} description="学习笔记、论文阅读、工程备忘与开放研究问题。">
   <div class="page-shell shell">
-    <PageIntro eyebrow="NOTES / GARDEN" index="04" title="知识不是仓库，<br><em>而是一座持续生长的花园。</em>" intro="这里用于沉淀短笔记、阅读卡片与尚未长成文章的想法。" />
-    <section class="notes-grid">
+    <PageIntro
+      eyebrow="NOTES / GARDEN"
+      index="04"
+      title="知识不是仓库，<br><em>而是一座持续生长的花园。</em>"
+      intro="这里沉淀短笔记、阅读卡片、工程备忘，以及还没长成完整文章的问题。"
+    />
+
+    <section class="notes-grid notes-grid-rich">
       {notes.map((note, index) => (
-        <article class="note-card" data-reveal>
-          <span>0{index + 1}</span><h2>{note.title}</h2><p>{note.description}</p><small>{note.count === 0 ? '内容准备中' : `${note.count} 条笔记`}</small>
+        <article class="note-card note-card-rich" data-reveal>
+          <div class="note-card-top">
+            <span>0{index + 1}</span>
+            <small>{note.count} 条</small>
+          </div>
+          <h2>{note.title}</h2>
+          <p>{note.description}</p>
+          <ul>
+            {note.items.map((item) => <li>{item}</li>)}
+          </ul>
         </article>
       ))}
     </section>
-    <section class="content-note" data-reveal><span class="eyebrow">COMING NEXT</span><h2>下一步：Markdown 笔记库。</h2><p>后续可像博客一样增加独立 Markdown 文件，并按主题、标签和更新时间自动组织。</p></section>
+
+    <section class="writing-theme-row notes-theme-row" data-reveal>
+      {writingThemes.map((theme) => (
+        <article>
+          <h3>{theme.title}</h3>
+          <p>{theme.detail}</p>
+        </article>
+      ))}
+    </section>
+
+    <section class="content-note" data-reveal>
+      <span class="eyebrow">GROWING</span>
+      <h2>笔记会继续从草稿长成文章。</h2>
+      <p>当前先以主题卡片的形式公开方向；后续会像博客一样增加独立 Markdown 文件，并按标签与更新时间自动组织。</p>
+    </section>
   </div>
 </BaseLayout>

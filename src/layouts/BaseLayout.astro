@@ -18,12 +18,15 @@ const {
 const canonical = new URL(Astro.url.pathname, site.url);
 const currentPath = Astro.url.pathname;
 const navItems = [
-  { href: '/#experience', label: '经历' },
-  { href: '/projects', label: '项目' },
-  { href: '/about', label: '关于' },
-  { href: '/blog', label: '文章' },
+  { href: '/#experience', label: '经历', match: null },
+  { href: '/projects', label: '项目', match: '/projects' },
+  { href: '/about', label: '关于', match: '/about' },
+  { href: '/blog', label: '文章', match: '/blog' },
 ];
-const isActive = (href: string) => href === '/' ? currentPath === '/' : currentPath.startsWith(href);
+const isActive = (match: string | null) => {
+  if (!match) return false;
+  return currentPath === match || currentPath.startsWith(`${match}/`);
+};
 ---
 
 <!doctype html>
@@ -50,6 +53,7 @@ const isActive = (href: string) => href === '/' ? currentPath === '/' : currentP
     <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
   <body>
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
     <div class="site-noise" aria-hidden="true"></div>
     <header class="site-header" data-header>
       <a class="brand" href="/" aria-label="Euler ZYX 首页">
@@ -63,25 +67,37 @@ const isActive = (href: string) => href === '/' ? currentPath === '/' : currentP
 
       <nav id="site-nav" class="site-nav" aria-label="主导航" data-nav>
         {navItems.map((item) => (
-          <a href={item.href} class:list={{ active: isActive(item.href) }}>{item.label}</a>
+          <a href={item.href} class:list={{ active: isActive(item.match) }}>{item.label}</a>
         ))}
         <a class="nav-contact" href={`mailto:${site.email}`}>联系我 <span>↗</span></a>
       </nav>
     </header>
 
-    <main>
+    <main id="main-content">
       <slot />
     </main>
 
     <footer class="site-footer">
-      <div>
+      <div class="footer-brand">
         <a class="footer-wordmark" href="/">Euler ZYX</a>
         <p>量化研究 · 人工智能 · 数据科学</p>
+        <p class="footer-availability">{site.availability}</p>
       </div>
-      <div class="footer-links">
-        <a href={site.github} target="_blank" rel="noreferrer">GitHub ↗</a>
-        <a href={`mailto:${site.email}`}>Email ↗</a>
-        <a href="/rss.xml">RSS ↗</a>
+      <div class="footer-columns">
+        <div>
+          <span>导航</span>
+          <a href="/#experience">经历</a>
+          <a href="/projects">项目</a>
+          <a href="/about">关于</a>
+          <a href="/blog">文章</a>
+          <a href="/notes">笔记</a>
+        </div>
+        <div>
+          <span>联系</span>
+          <a href={`mailto:${site.email}`}>Email</a>
+          <a href={site.github} target="_blank" rel="noreferrer">GitHub</a>
+          <a href="/rss.xml">RSS</a>
+        </div>
       </div>
       <p class="copyright">© {new Date().getFullYear()} {site.legalName}. Built with Astro & curiosity.</p>
     </footer>
